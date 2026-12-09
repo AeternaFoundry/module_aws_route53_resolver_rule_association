@@ -7,6 +7,9 @@ Required:
 Optional:
     - name
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -14,6 +17,10 @@ EOT
     vpc_id           = string
     name             = optional(string)
     region           = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

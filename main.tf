@@ -5,5 +5,13 @@ resource "aws_route53_resolver_rule_association" "route53_resolver_rule_associat
   vpc_id           = each.value.vpc_id
   name             = each.value.name
   region           = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
